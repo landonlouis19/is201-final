@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beyond the Box Score | Landon Louis</title>
+    <link rel="stylesheet" href="scratch.css">
+</head>
+<body id="top">
+    <header class="site-header">
+        <div class="container">
+            <h1>Beyond the Box Score</h1>
+            <p>What makes a good shot in basketball?</p>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Professional Portfolio</a>
+                <a href="#shot-value">Shot Value</a>
+                <a href="#basketball-data">Basketball Data</a>
+                <a href="app.html">Shot Lab</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="content-block" id="shot-value">
+            <h2>What Makes a Good Shot?</h2>
+            <p>
+                I like looking at basketball stats because they help explain why
+                a team’s offense works. One place to start is figuring out how
+                many points a shot is worth on average.
+            </p>
+
+            <img class="court-image"
+                 src="basketball.jpeg"
+                 alt="Basketball court with a hoop and painted court lines">
+
+            <ol>
+                <li>
+                    <strong>Calculate the expected points.</strong>
+                    <ul>
+                        <li>A three-pointer at 35% gives you 3 × 0.35 = 1.05 expected points.</li>
+                        <li>A two-pointer at 45% gives you 2 × 0.45 = 0.90 expected points.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Consider who’s taking the shot.</strong>
+                    An open three from a good shooter can be a different decision
+                    from a contested three late in the shot clock.
+                </li>
+                <li>
+                    <strong>Look at more than one game.</strong>
+                    A few makes or misses can swing a single game. A larger
+                    sample helps you see whether a strategy holds up.
+                </li>
+            </ol>
+        </div>
+
+        <div class="content-block" id="video">
+            <h2>How Analytics Changed the NBA</h2>
+            <p>Watch a discussion about how analytics influence the shots NBA teams take.</p>
+
+            <iframe class="video-frame"
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/KB84GgGT2do"
+                    title="The NBA Analytics Conundrum on YouTube"
+                    loading="lazy"
+                    allowfullscreen></iframe>
+        </div>
+
+        <div class="content-block" id="basketball-data">
+            <h2>Explore NBA Play Types</h2>
+            <p>Use the filters to compare how different players scored in this historical dataset.</p>
+
+            <iframe class="tableau-frame"
+                    height="720"
+                    style="width: 100%;"
+                    src="https://public.tableau.com/views/PlayTypeApp/Dashboard1?:showVizHome=no&amp;:embed=true&amp;:toolbar=yes"
+                    title="Interactive NBA Play-Type Data dashboard by NBA Math"
+                    loading="lazy"></iframe>
+
+            <p>
+                <a href="https://public.tableau.com/app/profile/nba.math/viz/PlayTypeApp/Dashboard1">
+                    Open the dashboard in Tableau Public
+                </a>
+            </p>
+        </div>
+
+        <div class="content-block">
+            <h2>Try Your Own Shot Mix</h2>
+            <p>
+                Pick how many shots your team takes at the rim, from midrange,
+                and from three. Then compare the expected score with a simulated game.
+            </p>
+            <a href="app.html">Open Shot Lab</a>
+        </div>
+    </main>
+
+    <footer class="container">
+        <a href="#top">Back to top</a>
+    </footer>
+</body>
+</html>

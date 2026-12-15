@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shot Lab | Landon Louis</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #132b25; color: #f7f7ee; font: 1rem/1.55 system-ui, sans-serif }
+    main { width: min(100% - 2rem, 52rem); margin: 2rem auto 4rem }
+    a { color: #c2f397 }
+    h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin: .2em 0 }
+    form, .results { padding: clamp(1rem, 4vw, 2rem); border-radius: 1rem; background: #244339; margin-top: 1.2rem }
+    fieldset { border: 1px solid #769388; margin: 0 0 1rem; border-radius: .5rem }
+    .fields { display: flex; flex-wrap: wrap; gap: 1rem }
+    label { display: grid; gap: .25rem }
+    input, button { font: inherit; border-radius: .4rem; padding: .45rem .7rem }
+    input { width: 7rem; border: 1px solid #769388 }
+    button { color: #132b25; background: #c2f397; border: 0; cursor: pointer; margin: .25rem .4rem .25rem 0 }
+    button:disabled { opacity: .55; cursor: default }
+    output { display: block; white-space: pre-line }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="scratch.html">Back to the basketball field guide</a>
+    <h1>Shot Lab</h1>
+    <p>Split 100 possessions among three shot types. Compare the points you expect with one simulated game.</p>
+    <form id="strategy">
+      <fieldset data-value="2">
+        <legend>At the rim</legend>
+        <div class="fields">
+          <label>Attempts <input name="rimAttempts" class="attempts" type="number" required min="0" max="100" value="35"></label>
+          <label>Make rate (%) <input name="rimRate" class="rate" type="number" required min="0" max="100" step=".1" value="62"></label>
+        </div>
+      </fieldset>
+      <fieldset data-value="2">
+        <legend>Midrange</legend>
+        <div class="fields">
+          <label>Attempts <input name="midAttempts" class="attempts" type="number" required min="0" max="100" value="20"></label>
+          <label>Make rate (%) <input name="midRate" class="rate" type="number" required min="0" max="100" step=".1" value="43"></label>
+        </div>
+      </fieldset>
+      <fieldset data-value="3">
+        <legend>Three-pointers</legend>
+        <div class="fields">
+          <label>Attempts <input name="threeAttempts" class="attempts" type="number" required min="0" max="100" value="45"></label>
+          <label>Make rate (%) <input name="threeRate" class="rate" type="number" required min="0" max="100" step=".1" value="35"></label>
+        </div>
+      </fieldset>
+      <p id="attempt-total" aria-live="polite"></p>
+      <button type="submit">Simulate game</button>
+      <button type="button" id="save" disabled>Save result as baseline</button>
+    </form>
+    <section class="results">
+      <h2>Results</h2>
+      <output id="result" aria-live="polite">Run a simulation to see your results.</output>
+      <p id="baseline" aria-live="polite"></p>
+      <p>The model assumes one independent shot per possession and excludes fouls, rebounds, and turnovers.</p>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector('#strategy');
+    const rows = [...form.querySelectorAll('fieldset')];
+    const totalLabel = document.querySelector('#attempt-total');
+    const result = document.querySelector('#result');
+    const baselineLabel = document.querySelector('#baseline');
+    const saveButton = document.querySelector('#save');
+    let currentExpected;
+    let baseline;
+
+    function readStrategy() {
+      return rows.map(row => ({
+        attempts: Number(row.querySelector('.attempts').value),
+        probability: Number(row.querySelector('.rate').value) / 100,
+        value: Number(row.dataset.value)
+      }));
+    }
+
+    function countAttempts(strategy) {
+      return strategy.reduce((sum, shot) => sum + shot.attempts, 0);
+    }
+
+    function updateTotal() {
+      totalLabel.textContent = `${countAttempts(readStrategy())} of 100 attempts assigned.`;
+    }
+
+    function updateBaseline() {
+      if (baseline === undefined) return;
+      const difference = currentExpected - baseline;
+      const sign = difference >= 0 ? '+' : '';
+      baselineLabel.textContent = `Baseline: ${baseline.toFixed(1)} expected points. Difference: ${sign}${difference.toFixed(1)}.`;
+    }
+
+    form.addEventListener('input', updateTotal);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const strategy = readStrategy();
+      if (countAttempts(strategy) !== 100) {
+        totalLabel.textContent = 'Adjust the shot attempts so they add up to exactly 100.';
+        return;
+      }
+
+      currentExpected = strategy.reduce((sum, shot) => sum + shot.attempts * shot.probability * shot.value, 0);
+      let actual = 0;
+      for (const shot of strategy) {
+        for (let attempt = 0; attempt < shot.attempts; attempt += 1) {
+          if (Math.random() < shot.probability) actual += shot.value;
+        }
+      }
+
+      result.textContent = `Expected points: ${currentExpected.toFixed(1)}\nSimulated points: ${actual}`;
+      saveButton.disabled = false;
+      updateBaseline();
+    });
+
+    saveButton.addEventListener('click', () => {
+      baseline = currentExpected;
+      updateBaseline();
+    });
+    updateTotal();
+  </script>
+</body>
+</html>
